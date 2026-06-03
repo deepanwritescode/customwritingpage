@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Signal In The Noise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#f4f4f4;--muted:#8f8f8f;--cyan:#00e5ff;--pink:#ff2b88}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;overflow-x:hidden}
+#grid,#scan,#noise{position:fixed;inset:0;pointer-events:none}
+#grid{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:70px 70px;opacity:.18;z-index:-3}
+#scan{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.03),rgba(255,255,255,.03) 1px,transparent 3px,transparent 5px);opacity:.15}
+#noise{background:radial-gradient(circle at 20% 20%,rgba(0,229,255,.08),transparent 25%),radial-gradient(circle at 80% 70%,rgba(255,43,136,.08),transparent 30%);z-index:-2}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8vw;position:relative}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(transparent,#050505),repeating-linear-gradient(90deg,#111 0 14px,#070707 14px 28px);clip-path:polygon(0 100%,0 70%,5% 62%,8% 78%,13% 50%,17% 85%,22% 35%,27% 76%,34% 45%,40% 82%,48% 30%,54% 72%,61% 40%,67% 84%,73% 48%,80% 74%,86% 30%,91% 88%,100% 58%,100% 100%);opacity:.7}
+.eyebrow{letter-spacing:.4rem;font-size:.8rem;color:var(--cyan);margin-bottom:2rem}
+h1{font-family:"Space Grotesk";font-size:clamp(5rem,14vw,12rem);line-height:.82;letter-spacing:-.08em}
+.glitch{position:relative}
+.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0;opacity:.08}
+.glitch:before{transform:translate(-4px,0);color:var(--cyan)}
+.glitch:after{transform:translate(4px,0);color:var(--pink)}
+.rotating{
+    font-family:"Space Grotesk";
+    letter-spacing:.35rem;
+    color:#ffd500;
+    margin-top:1rem;
+    text-transform:uppercase;
+    
+}
+.hero p{margin-top:2rem;max-width:650px;font-size:1.15rem;line-height:1.8;color:var(--muted)}
+.enter,.actions a{text-decoration:none;color:white;border:1px solid #333;padding:14px 18px;display:inline-block}
+.enter{
+    margin-top:2rem;
+
+    color:#c62828;
+    border:1px solid #d12b2b;
+}
+.wrap{width:min(1300px,92%);margin:auto;padding:8rem 0}
+.sectionlabel{color:var(--cyan);letter-spacing:.3rem;font-size:.8rem;margin-bottom:2rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.card{border:1px solid #1f1f1f;background:rgba(255,255,255,.02);padding:2rem}
+.card h2{font-family:"Space Grotesk";font-size:3rem;margin-bottom:1rem}
+.card p{color:var(--muted);line-height:1.9;margin-bottom:1.5rem;white-space:pre-line}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.embed-frame{
+    position:relative;
+    margin-top:1.5rem;
+    padding:3px;
+    background:#090909;
+    border-left:5px solid #ffd500;
+    border-top:5px solid #ffd500;
+    border-right:5px solid #00e5ff;
+    border-bottom:5px solid #00e5ff;
+}
+iframe{width:100%;height:320px;border:none}
+.final{text-align:center;padding:10rem 8vw}
+.final h2{font-family:"Space Grotesk";font-size:clamp(3rem,8vw,7rem)}
+.final p{max-width:800px;margin:2rem auto;color:var(--muted);line-height:1.9}
+@media(max-width:900px){.cards{grid-template-columns:1fr}h1{font-size:5rem}}
+</style>
+</head>
+<body>
+<div id="grid"></div><div id="noise"></div><div id="scan"></div>
+
+<section class="hero">
+<div>
+<div class="eyebrow">TRANSMISSION // OPEN</div>
+<h1 class="glitch" data-text="SIGNAL IN THE NOISE">SIGNAL<br>IN THE<br>NOISE</h1>
+<div class="rotating">creating</div>
+<p>Some ideas become projects.<br>Some become essays.<br>Most become rabbit holes.<br><br>This is where I keep all three.</p>
+<a class="enter" href="#pubs">ENTER ARCHIVE</a>
+</div>
+</section>
+
+<section class="wrap" id="pubs">
+<div class="sectionlabel">PUBLICATIONS</div>
+<div class="cards">
+
+<div class="card">
+<h2>ESPRESSONAUT</h2>
+<p>The unfiltered notebook.
+
+Questions.
+Fragments.
+Personal notes.
+The occasional obsession that refuses to go away.
+
+Not everything here is finished.
+
+That's the point.</p>
+<div class="actions">
+<a target="_blank" href="https://espressonaut.substack.com/">READ PUBLICATION</a>
+<a target="_blank" href="https://espressonaut.substack.com/">SUBSCRIBE</a>
+</div>
+<div class="embed-frame"><iframe src="https://espressonaut.substack.com/embed"></iframe></div>
+</div>
+
+<div class="card">
+<h2>THE THIRD STEP</h2>
+<p>Where the rabbit holes become essays.
+
+Life.
+Ideologies.
+Technology.
+Philosophy.
+Systems.
+
+Structured, researched, and written for people who enjoy understanding how things work—and why things happen.</p>
+<div class="actions">
+<a target="_blank" href="https://thethirdstep.substack.com/">READ PUBLICATION</a>
+<a target="_blank" href="https://thethirdstep.substack.com/">SUBSCRIBE</a>
+</div>
+<div class="embed-frame"><iframe src="https://thethirdstep.substack.com/embed"></iframe></div>
+</div>
+
+</div>
+</section>
+
+<section class="final">
+<h2>CURIOSITY<br>SURVIVES NOISE.</h2>
+<p>If you're curious about how things work, why they work, and what they might become, you're probably in the right place.</p>
+</section>
+
+<script>
+const grid=document.getElementById('grid');
+document.addEventListener('mousemove',e=>{
+const x=(e.clientX/window.innerWidth-.5)*20;
+const y=(e.clientY/window.innerHeight-.5)*20;
+grid.style.transform=`translate(${x}px,${y}px)`;
+});
+const words=["tech","politics","ideas","essays","character","thoughts"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%words.length;
+document.querySelector('.rotating').textContent=words[i];
+},2000);
+</script>
+</body>
+</html>
